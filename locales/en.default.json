@@ -55,6 +55,9 @@
     "clear_filters": "Clear filters",
     "view_all": "View all",
     "view_products": "View products",
+    "view_all_products": "View all products",
+    "brand": "Brand",
+    "brand_products": "All {{ brand }} products",
     "sort": {
       "created_descending": "Default",
       "title_ascending": "Alphabetically, A-Z",
