@@ -77,6 +77,9 @@
     "clear_filters": "Pašalinti filtrus",
     "view_all": "Žiūrėti visus",
     "view_products": "Žiūrėti produktus",
+    "view_all_products": "Žiūrėti visus produktus",
+    "brand": "Prekės ženklas",
+    "brand_products": "Visi {{ brand }} produktai",
     "sort": {
       "created_descending": "Numatytasis",
       "title_ascending": "Abėcėlės tvarka A-Z",

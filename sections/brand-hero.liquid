@@ -1,0 +1,336 @@
+{%- liquid
+  assign brand = collections[page.handle]
+  assign image = brand.metafields.custom.brand_hero_image.value
+-%}
+
+{%- if brand != blank -%}
+  <div
+    class="brand-hero color-{{ section.settings.color_scheme }}"
+    style="
+      --brand-hero-content-width: {{ section.settings.content_width }}%;
+      --brand-hero-justify: {{ section.settings.content_position }};
+      --brand-hero-justify-mobile: {{ section.settings.content_position_mobile }};
+      {% if section.settings.gradient_desktop %}
+        --brand-hero-gradient: linear-gradient({{ section.settings.gradient_direction }}, {{ section.settings.gradient_color }} {{ section.settings.gradient_start }}%, transparent {{ section.settings.gradient_reach }}%);
+      {% endif %}
+      {% if section.settings.gradient_mobile %}
+        --brand-hero-gradient-mobile: linear-gradient({{ section.settings.gradient_direction_mobile }}, {{ section.settings.gradient_color_mobile }} {{ section.settings.gradient_start_mobile }}%, transparent {{ section.settings.gradient_reach_mobile }}%);
+      {% endif %}
+    "
+  >
+    {%- if image != blank -%}
+      {%- capture sizes -%}
+        (max-width: 989px) max(100vw, {{ 40 | times: image.aspect_ratio | round: 1 }}rem), max(100vw, {{ 34.5 | times: image.aspect_ratio | round: 1 }}rem)
+      {%- endcapture -%}
+      {{
+        image
+        | image_url: width: 3000
+        | image_tag:
+          widths: '375, 550, 750, 1100, 1500, 1780, 2000, 2400, 3000',
+          sizes: sizes,
+          alt: brand.title,
+          preload: true,
+          class: 'brand-hero__image'
+      }}
+    {%- else -%}
+      {{ 'hero-apparel-1' | placeholder_svg_tag: 'brand-hero__image brand-hero__image--placeholder' }}
+    {%- endif -%}
+
+    <div class="brand-hero__content">
+      <p class="brand-hero__eyebrow text-primary">{{ 'collections.brand' | t }}</p>
+      <h1 class="brand-hero__title">{{ brand.title }}</h1>
+
+      {%- if brand.description != blank -%}
+        <div class="brand-hero__text">{{ brand.description }}</div>
+      {%- endif -%}
+
+      <a class="button brand-hero__button" href="{{ brand.url }}">
+        {{- 'collections.view_all_products' | t -}}
+        {%- render 'icon', name: 'caret-right-fill', class: 'icon--small' -%}
+      </a>
+    </div>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .brand-hero-section {
+    padding-block-end: var(--space-xl);
+  }
+
+  .brand-hero-section > .brand-hero {
+    grid-column: 1 / -1;
+
+    @media screen and (min-width: 990px) {
+      grid-column: 2;
+    }
+  }
+
+  .brand-hero {
+    --brand-hero-padding: var(--space-md);
+    --brand-hero-inline: var(--page-margin);
+
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: var(--brand-hero-justify-mobile);
+    min-height: 40rem;
+    padding: var(--brand-hero-padding) var(--brand-hero-inline);
+    overflow: hidden;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--brand-hero-gradient-mobile, none);
+      pointer-events: none;
+    }
+
+    @media screen and (min-width: 990px) {
+      --brand-hero-padding: var(--space-xl);
+      --brand-hero-inline: var(--brand-hero-padding);
+
+      justify-content: var(--brand-hero-justify);
+      min-height: 34.5rem;
+      border-radius: var(--radius-lg);
+
+      &::after {
+        background: var(--brand-hero-gradient, none);
+      }
+    }
+  }
+
+  .brand-hero__image {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .brand-hero__image--placeholder {
+    fill: var(--color-foreground-subtle);
+    background-color: var(--color-surface);
+  }
+
+  .brand-hero__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: 100%;
+
+    @media screen and (min-width: 990px) {
+      max-width: var(--brand-hero-content-width);
+    }
+  }
+
+  .brand-hero__eyebrow {
+    margin-block-end: var(--space-sm);
+    font-size: var(--font-size-md);
+    line-height: var(--line-height-snug);
+    text-transform: uppercase;
+  }
+
+  .brand-hero__title {
+    margin-block-end: var(--space-lg);
+    font-weight: var(--font-heading-weight-medium);
+  }
+
+  .brand-hero__text {
+    font-size: var(--font-size-md);
+    line-height: var(--line-height-snug);
+
+    & > * + * {
+      margin-block-start: var(--space-sm);
+    }
+  }
+
+  .brand-hero__button {
+    margin-block-start: var(--space-lg);
+
+    @media screen and (min-width: 990px) {
+      margin-block-start: var(--space-xl);
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:general.brand_hero",
+  "class": "brand-hero-section",
+  "enabled_on": {
+    "templates": ["page"]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:info.brand_landing"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-4"
+    },
+    {
+      "type": "header",
+      "content": "t:general.desktop"
+    },
+    {
+      "type": "range",
+      "id": "content_width",
+      "label": "t:labels.content_width",
+      "info": "t:info.content_width",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 50
+    },
+    {
+      "type": "select",
+      "id": "content_position",
+      "label": "t:labels.content_position",
+      "options": [
+        { "value": "flex-start", "label": "t:options.vertical.top" },
+        { "value": "center", "label": "t:options.vertical.center" },
+        { "value": "flex-end", "label": "t:options.vertical.bottom" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "t:general.gradient_desktop",
+      "info": "t:info.hero_gradient"
+    },
+    {
+      "type": "checkbox",
+      "id": "gradient_desktop",
+      "label": "t:labels.gradient",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "gradient_color",
+      "label": "t:labels.gradient_color",
+      "default": "#0a1824",
+      "visible_if": "{{ section.settings.gradient_desktop }}"
+    },
+    {
+      "type": "select",
+      "id": "gradient_direction",
+      "label": "t:labels.gradient_direction",
+      "options": [
+        { "value": "to right", "label": "t:options.gradient_direction.to_right" },
+        { "value": "to left", "label": "t:options.gradient_direction.to_left" },
+        { "value": "to bottom", "label": "t:options.gradient_direction.to_bottom" },
+        { "value": "to top", "label": "t:options.gradient_direction.to_top" }
+      ],
+      "default": "to right",
+      "visible_if": "{{ section.settings.gradient_desktop }}"
+    },
+    {
+      "type": "range",
+      "id": "gradient_start",
+      "label": "t:labels.gradient_start",
+      "info": "t:info.gradient_start",
+      "min": 0,
+      "max": 90,
+      "step": 5,
+      "unit": "%",
+      "default": 30,
+      "visible_if": "{{ section.settings.gradient_desktop }}"
+    },
+    {
+      "type": "range",
+      "id": "gradient_reach",
+      "label": "t:labels.gradient_reach",
+      "info": "t:info.gradient_reach",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 70,
+      "visible_if": "{{ section.settings.gradient_desktop }}"
+    },
+    {
+      "type": "header",
+      "content": "t:general.mobile",
+      "info": "t:info.hero_mobile_image"
+    },
+    {
+      "type": "select",
+      "id": "content_position_mobile",
+      "label": "t:labels.content_position",
+      "options": [
+        { "value": "flex-start", "label": "t:options.vertical.top" },
+        { "value": "center", "label": "t:options.vertical.center" },
+        { "value": "flex-end", "label": "t:options.vertical.bottom" }
+      ],
+      "default": "flex-start"
+    },
+    {
+      "type": "header",
+      "content": "t:general.gradient_mobile",
+      "info": "t:info.hero_gradient"
+    },
+    {
+      "type": "checkbox",
+      "id": "gradient_mobile",
+      "label": "t:labels.gradient",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "gradient_color_mobile",
+      "label": "t:labels.gradient_color",
+      "default": "#0a1824",
+      "visible_if": "{{ section.settings.gradient_mobile }}"
+    },
+    {
+      "type": "select",
+      "id": "gradient_direction_mobile",
+      "label": "t:labels.gradient_direction",
+      "options": [
+        { "value": "to right", "label": "t:options.gradient_direction.to_right" },
+        { "value": "to left", "label": "t:options.gradient_direction.to_left" },
+        { "value": "to bottom", "label": "t:options.gradient_direction.to_bottom" },
+        { "value": "to top", "label": "t:options.gradient_direction.to_top" }
+      ],
+      "default": "to bottom",
+      "visible_if": "{{ section.settings.gradient_mobile }}"
+    },
+    {
+      "type": "range",
+      "id": "gradient_start_mobile",
+      "label": "t:labels.gradient_start",
+      "info": "t:info.gradient_start",
+      "min": 0,
+      "max": 90,
+      "step": 5,
+      "unit": "%",
+      "default": 30,
+      "visible_if": "{{ section.settings.gradient_mobile }}"
+    },
+    {
+      "type": "range",
+      "id": "gradient_reach_mobile",
+      "label": "t:labels.gradient_reach",
+      "info": "t:info.gradient_reach",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100,
+      "visible_if": "{{ section.settings.gradient_mobile }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:general.brand_hero"
+    }
+  ]
+}
+{% endschema %}

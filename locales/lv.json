@@ -4577,6 +4577,9 @@
     "clear_filters": "Noņemt filtrus",
     "view_all": "Skatīt visus",
     "view_products": "Skatīt produktus",
+    "view_all_products": "Skatīt visus produktus",
+    "brand": "Zīmols",
+    "brand_products": "Visi {{ brand }} produkti",
     "sort": {
       "created_descending": "Noklusējuma",
       "title_ascending": "Alfabēta secībā A-Z",
