@@ -145,7 +145,17 @@
       "name": "t:general.brand_logo_strip",
       "settings": {
         "color_scheme": "",
-        "brands": []
+        "brands": [
+          "bubchen",
+          "dallmayr",
+          "freemore",
+          "friso",
+          "nuk",
+          "oljarna-fram",
+          "playmais",
+          "william-saurin",
+          "yogi-tea"
+        ]
       }
     },
     "collection_strip_4A9ydT": {
@@ -181,7 +191,12 @@
             "image_position_y": 70,
             "image_scale": 125,
             "badge": "JAUNUMI",
-            "link_label": "Uzzināt vairāk"
+            "link_label": "Uzzināt vairāk",
+            "gradient": true,
+            "gradient_color": "#0a1824",
+            "gradient_direction": "to top",
+            "gradient_start": 0,
+            "gradient_reach": 50
           }
         },
         "collection_zRVmRW": {
@@ -193,7 +208,12 @@
             "image_position_y": 75,
             "image_scale": 130,
             "badge": "AKCIJAS",
-            "link_label": "Uzzināt vairāk"
+            "link_label": "Uzzināt vairāk",
+            "gradient": true,
+            "gradient_color": "#0a1824",
+            "gradient_direction": "to top",
+            "gradient_start": 0,
+            "gradient_reach": 50
           }
         },
         "collection_fxpQR9": {
@@ -205,7 +225,12 @@
             "image_position_y": 70,
             "image_scale": 135,
             "badge": "MAZUĻA IKDIENA",
-            "link_label": "Uzzināt vairāk"
+            "link_label": "Uzzināt vairāk",
+            "gradient": true,
+            "gradient_color": "#0a1824",
+            "gradient_direction": "to top",
+            "gradient_start": 0,
+            "gradient_reach": 50
           }
         }
       },
@@ -217,6 +242,10 @@
       "name": "t:general.collection_cards",
       "settings": {
         "color_scheme": "",
+        "layout": "equal",
+        "large_card": "1",
+        "large_content_position": "end",
+        "large_content_width": 100,
         "heading": "Ikdienas preces",
         "text": ""
       }
