@@ -165,28 +165,6 @@
         </div>
       </div>
     {%- endif -%}
-
-    {%- if section.settings.show_languages and localization.available_languages.size > 1 -%}
-      <div class="hero__languages" role="group" aria-label="{{ 'accessibility.language' | t }}">
-        {%- form 'localization', class: 'hero__languages-form' -%}
-          {%- for language in localization.available_languages -%}
-            <button
-              type="submit"
-              class="hero__language"
-              name="locale_code"
-              value="{{ language.iso_code }}"
-              lang="{{ language.iso_code }}"
-              {% if language.iso_code == localization.language.iso_code %}
-                aria-current="true"
-              {% endif %}
-            >
-              <span aria-hidden="true">{{ language.iso_code | upcase }}</span>
-              <span class="visually-hidden">{{ language.endonym_name }}</span>
-            </button>
-          {%- endfor -%}
-        {%- endform -%}
-      </div>
-    {%- endif -%}
   </hero-slider>
 {%- endif -%}
 
@@ -197,10 +175,7 @@
     --hero-padding: var(--space-md);
     --hero-inline: var(--page-margin);
     --hero-edge: var(--space-sm);
-    --hero-language-size: 2.5rem;
     --hero-controls-size: 1.5rem;
-    --hero-language-background: #ffffff;
-    --hero-language-foreground: #0d0c0d;
 
     position: relative;
     display: block;
@@ -289,10 +264,6 @@
         background: var(--hero-gradient, none);
       }
     }
-  }
-
-  .hero:has(.hero__languages) .hero__slide {
-    padding-inline-end: calc(var(--hero-inline) + var(--hero-language-size) + var(--space-sm));
   }
 
   .hero__slide--center {
@@ -467,44 +438,6 @@
     &[aria-pressed='false'] .hero__icon-play,
     &[aria-pressed='true'] .hero__icon-pause {
       display: none;
-    }
-  }
-
-  .hero__languages {
-    position: absolute;
-    inset-block-start: var(--hero-inline);
-    inset-inline-end: var(--hero-inline);
-    z-index: 2;
-  }
-
-  .hero__languages-form {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2xs);
-  }
-
-  .hero__language {
-    display: grid;
-    place-items: center;
-    width: var(--hero-language-size);
-    height: var(--hero-language-size);
-    padding: 0;
-    border: 0;
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-body-weight-medium);
-    line-height: var(--line-height-tight);
-    color: var(--hero-language-foreground);
-    background-color: var(--hero-language-background);
-    border-radius: var(--radius-pill);
-    cursor: pointer;
-    transition:
-      background-color var(--duration-fast) var(--ease-out),
-      color var(--duration-fast) var(--ease-out);
-
-    &:hover,
-    &[aria-current='true'] {
-      color: var(--color-on-primary);
-      background-color: var(--color-primary);
     }
   }
 {% endstylesheet %}
@@ -744,13 +677,6 @@
       "unit": "s",
       "default": 6,
       "visible_if": "{{ section.settings.autoplay }}"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_languages",
-      "label": "t:labels.show_languages",
-      "info": "t:info.hero_languages",
-      "default": true
     }
   ],
   "blocks": [

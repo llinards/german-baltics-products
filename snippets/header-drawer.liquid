@@ -1,12 +1,14 @@
 {%- doc -%}
   Renders the full-screen mobile menu: logo, the main menu with sub-menus as
-  accordions, account / wishlist links, phone, social links and a tagline.
+  accordions, account / wishlist links, the language selector, phone, social
+  links and a tagline. A three-level menu item lists each sub-link as a
+  heading with its own sub-links below it.
   It is a modal <dialog> opened by the header's menu button
   (commandfor="MenuDrawer"); the script below covers browsers without
   Invoker Commands support and closes the menu at the desktop breakpoint.
 
   @param {object} [menu] - The main menu (link list)
-  @param {object[]} [brands] - Brand collections shown under the category menu item
+  @param {boolean} [filtered] - Whether the current collection has active filters; links are not highlighted then
   @param {object} [logo] - Logo image
   @param {string} [phone] - Phone number
   @param {string} [phone_note] - Text shown after the phone number, e.g. opening hours
@@ -15,7 +17,7 @@
   @param {string} color_scheme - Color scheme id, e.g. scheme-1
 
   @example
-  {% render 'header-drawer', menu: menu, brands: section.settings.mega_menu_brands, color_scheme: 'scheme-1' %}
+  {% render 'header-drawer', menu: menu, filtered: filtered, color_scheme: 'scheme-1' %}
 {%- enddoc -%}
 
 <header-drawer>
@@ -57,17 +59,7 @@
               {%- assign link_index = forloop.index -%}
               <li>
                 {%- if link.links.size > 0 -%}
-                  {%- liquid
-                    # Same rule as desktop: a menu item whose sub-items are all collections lists categories + brands
-                    assign collection_links = link.links | where: 'type', 'collection_link'
-                    assign is_mega = false
-                    if collection_links.size == link.links.size
-                      assign is_mega = true
-                    endif
-
-                    # The summary only opens the list, so link to the item's own page first, unless a sub-item already does
-                    assign same_url_links = link.links | where: 'url', link.url
-                  -%}
+                  {%- assign same_url_links = link.links | where: 'url', link.url -%}
                   <details
                     class="menu-drawer__details"
                     {% if link.child_active %}
@@ -80,66 +72,61 @@
                     </summary>
 
                     <div class="menu-drawer__submenu">
-            
-                      {%- if is_mega -%}
-                        <p class="menu-drawer__heading" id="MenuDrawerCategories-{{ link_index }}">
-                          {{- 'header.categories' | t -}}
-                        </p>
-                      {%- endif -%}
-                      <ul
-                        class="menu-drawer__sublist"
-                        role="list"
-                        {% if is_mega %}
-                          aria-labelledby="MenuDrawerCategories-{{ link_index }}"
-                        {% endif %}
-                      >
-                        {%- for child in link.links -%}
-                          <li>
-                            <a
-                              href="{{ child.url }}"
-                              class="menu-drawer__link{% if child.active %} menu-drawer__link--active{% endif %}"
-                              {% if child.current %}
-                                aria-current="page"
-                              {% endif %}
-                            >
-                              {%- if is_mega -%}
-                                {%- capture menu_icon -%}{%- render 'menu-icon', collection: child.object -%}{%- endcapture -%}
-                                {%- if menu_icon != blank -%}
-                                  <span class="menu-drawer__icon">{{ menu_icon }}</span>
-                                {%- endif -%}
-                              {%- endif -%}
-                              {{- child.title -}}
-                            </a>
-                          </li>
+                      {%- if link.levels > 1 -%}
+                        {%- for column in link.links -%}
+                          <p class="menu-drawer__heading" id="MenuDrawerColumn-{{ link_index }}-{{ forloop.index }}">
+                            {{- column.title -}}
+                          </p>
+                          <ul
+                            class="menu-drawer__sublist"
+                            role="list"
+                            aria-labelledby="MenuDrawerColumn-{{ link_index }}-{{ forloop.index }}"
+                          >
+                            {%- for child in column.links -%}
+                              {%- liquid
+                                assign active = false
+                                if child.active and filtered != true
+                                  assign active = true
+                                endif
+                              -%}
+                              <li>
+                                <a
+                                  href="{{ child.url }}"
+                                  class="menu-drawer__link{% if active %} menu-drawer__link--active{% endif %}"
+                                  data-active-class="menu-drawer__link--active"
+                                  {% if active %}
+                                    aria-current="page"
+                                  {% endif %}
+                                >
+                                  {%- capture menu_icon -%}{%- render 'menu-icon', collection: child.object -%}{%- endcapture -%}
+                                  {%- if menu_icon != blank -%}
+                                    <span class="menu-drawer__icon">{{ menu_icon }}</span>
+                                  {%- endif -%}
+                                  {{- child.title -}}
+                                </a>
+                              </li>
+                            {%- endfor -%}
+                          </ul>
                         {%- endfor -%}
-                      </ul>
-
-                      {%- if is_mega and brands.size > 0 -%}
-                        <p class="menu-drawer__heading" id="MenuDrawerBrands-{{ link_index }}">
-                          {{- 'header.brands' | t -}}
-                        </p>
-                        <ul
-                          class="menu-drawer__sublist"
-                          role="list"
-                          aria-labelledby="MenuDrawerBrands-{{ link_index }}"
-                        >
-                          {%- for brand in brands -%}
+                      {%- else -%}
+                        <ul class="menu-drawer__sublist" role="list">
+                          {%- for child in link.links -%}
                             <li>
                               <a
-                                href="{{ brand.url }}"
-                                class="menu-drawer__link{% if collection.handle == brand.handle %} menu-drawer__link--active{% endif %}"
-                                {% if collection.handle == brand.handle %}
+                                href="{{ child.url }}"
+                                class="menu-drawer__link{% if child.active %} menu-drawer__link--active{% endif %}"
+                                {% if child.current %}
                                   aria-current="page"
                                 {% endif %}
                               >
-                                {{- brand.title -}}
+                                {{- child.title -}}
                               </a>
                             </li>
                           {%- endfor -%}
                         </ul>
                       {%- endif -%}
 
-                       {%- if same_url_links.size == 0 -%}
+                      {%- if same_url_links.size == 0 -%}
                         <a
                           class="menu-drawer__link menu-drawer__link--all"
                           href="{{ link.url }}"
@@ -185,6 +172,8 @@
             </a>
           </li>
         </ul>
+
+        {%- render 'language-selector', id: 'LanguageSelectorDrawer', class: 'language-selector--row menu-drawer__languages' -%}
       </nav>
 
       <div class="menu-drawer__footer">
@@ -437,7 +426,7 @@
     display: grid;
     justify-items: center;
     gap: var(--space-sm);
-    padding-block-start: var(--space-lg);
+    padding-block-start: var(--space-xs);
   }
 
   .menu-drawer__actions {
@@ -462,6 +451,10 @@
     &:hover {
       background-color: var(--color-surface);
     }
+  }
+
+  .menu-drawer__languages {
+    margin-block-start: var(--space-md);
   }
 
   .menu-drawer__utility-link {

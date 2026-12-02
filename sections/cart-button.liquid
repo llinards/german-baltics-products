@@ -1,14 +1,14 @@
 <cart-count class="cart-button" data-section-id="{{ section.id }}">
-  <a class="cart-button__link" href="{{ routes.cart_url }}" data-cart-drawer-open>
-    {%- render 'icon', name: 'cart' -%}
-    <span class="visually-hidden">
-      {{- 'cart.title' | t -}}
-      {%- if cart.item_count > 0 -%}
+  {%- if cart.item_count > 0 -%}
+    <a class="cart-button__link" href="{{ routes.cart_url }}" data-cart-drawer-open data-cart-appear>
+      {%- render 'icon', name: 'cart' -%}
+      <span class="visually-hidden">
+        {{- 'cart.title' | t -}}
         , {{ 'accessibility.cart_count' | t: count: cart.item_count }}
-      {%- endif -%}
-    </span>
-    {%- render 'cart-badge' -%}
-  </a>
+      </span>
+      {%- render 'cart-badge' -%}
+    </a>
+  {%- endif -%}
 </cart-count>
 
 {% stylesheet %}

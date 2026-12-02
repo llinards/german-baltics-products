@@ -4547,14 +4547,11 @@
   "cart": {
     "checkout": "Apmaksa",
     "title": "Grozs",
-    "update": "Atjaunināt",
-    "remove": "Noņemt",
     "drawer": {
       "title": "Produkti grozā",
       "free_shipping_remaining_html": "Pievienojiet vēl {{ amount }}, lai saņemtu <strong>bezmaksas piegādi visā Baltijā.</strong>",
       "free_shipping_reached_html": "Jums pienākas <strong>bezmaksas piegāde visā Baltijā</strong>",
       "subtotal": "Kopsumma",
-      "go_to_cart": "Doties uz grozu",
       "empty": "Jūsu grozs ir tukšs"
     }
   },
@@ -4673,7 +4670,6 @@
     "ingredients": "Sastāvs"
   },
   "header": {
-    "categories": "Kategorijas",
     "brands": "Zīmoli",
     "view_all": "Skatīt visu",
     "account": "Mans konts",
