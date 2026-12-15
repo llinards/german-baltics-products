@@ -47,14 +47,11 @@
   "cart": {
     "checkout": "Apmokėti",
     "title": "Krepšelis",
-    "update": "Atnaujinti",
-    "remove": "Pašalinti",
     "drawer": {
       "title": "Prekės krepšelyje",
       "free_shipping_remaining_html": "Pridėkite dar {{ amount }}, kad gautumėte <strong>nemokamą pristatymą visose Baltijos šalyse.</strong>",
       "free_shipping_reached_html": "Jums priklauso <strong>nemokamas pristatymas visose Baltijos šalyse</strong>",
       "subtotal": "Iš viso",
-      "go_to_cart": "Eiti į krepšelį",
       "empty": "Jūsų krepšelis tuščias"
     }
   },
@@ -175,7 +172,6 @@
     "ingredients": "ingredientai"
   },
   "header": {
-    "categories": "Kategorijos",
     "brands": "Prekės ženklai",
     "view_all": "Žiūrėti viską",
     "account": "Mano paskyra",

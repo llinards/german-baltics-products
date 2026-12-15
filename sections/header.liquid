@@ -17,6 +17,17 @@
         assign phone = shop.metafields.custom.support_phone_en.value | prepend: '+371 '
       endif
   endcase
+
+  assign filtered = false
+  for filter in collection.filters
+    if filter.type == 'price_range'
+      if filter.min_value.value != null or filter.max_value.value != null
+        assign filtered = true
+      endif
+    elsif filter.active_values.size > 0
+      assign filtered = true
+    endif
+  endfor
 -%}
 
 <header
@@ -84,25 +95,13 @@
                     {%- render 'icon', name: 'caret-down', class: 'icon--small' -%}
                   </button>
 
-                  {%- liquid
-                    # A dropdown whose items all link to collections becomes the wide category + brands menu
-                    assign collection_links = link.links | where: 'type', 'collection_link'
-                    assign is_mega = false
-                    if collection_links.size == link.links.size
-                      assign is_mega = true
-                    endif
-                  -%}
                   <div
-                    class="header__dropdown{% if is_mega %} header__dropdown--mega{% endif %}"
+                    class="header__dropdown{% if link.levels > 1 %} header__dropdown--mega{% endif %}"
                     id="HeaderDropdown-{{ forloop.index }}"
                   >
                     <div class="header__dropdown-card">
-                      {%- if is_mega -%}
-                        {%- render 'header-mega-menu',
-                          link: link,
-                          brands: section.settings.mega_menu_brands,
-                          id: forloop.index
-                        -%}
+                      {%- if link.levels > 1 -%}
+                        {%- render 'header-mega-menu', link: link, filtered: filtered, id: forloop.index -%}
                       {%- else -%}
                         <ul class="header__dropdown-list" role="list">
                           {%- for child in link.links -%}
@@ -196,7 +195,7 @@
 
 {%- render 'header-drawer',
   menu: menu,
-  brands: section.settings.mega_menu_brands,
+  filtered: filtered,
   logo: logo,
   phone: phone,
   phone_note: section.settings.phone_note,
@@ -375,18 +374,14 @@
     padding: var(--space-lg);
   }
 
-  /* Categories only (no brands picked): half as wide */
   .header__dropdown--mega:has(.header__mega--single) {
     width: min(28rem, 100% - var(--page-margin) * 2);
   }
 
   .header__mega {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .header__mega--single {
-    grid-template-columns: 1fr;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
   }
 
   .header__mega-column + .header__mega-column {
@@ -616,12 +611,29 @@
       this.addEventListener('keydown', this.#onKeydown);
       this.addEventListener('focusout', this.#onFocusOut);
       document.addEventListener('click', this.#onDocumentClick);
+      document.addEventListener('collection:render', this.#onCollectionRender);
     }
 
     disconnectedCallback() {
       clearTimeout(this.#closeTimer);
       document.removeEventListener('click', this.#onDocumentClick);
+      document.removeEventListener('collection:render', this.#onCollectionRender);
     }
+
+    #onCollectionRender = (event) => {
+      const url = new URL(event.detail.url, window.location.origin);
+      const filtered = [...url.searchParams.keys()].some((key) => key.startsWith('filter.'));
+
+      for (const link of document.querySelectorAll('a[data-active-class]')) {
+        const active = !filtered && new URL(link.href).pathname === url.pathname;
+        link.classList.toggle(link.dataset.activeClass, active);
+        if (active) {
+          link.setAttribute('aria-current', 'page');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      }
+    };
 
     #open(item) {
       for (const other of this.items) {
@@ -697,13 +709,6 @@
       "id": "menu",
       "label": "t:labels.menu",
       "default": "main-menu"
-    },
-    {
-      "type": "collection_list",
-      "id": "mega_menu_brands",
-      "label": "t:labels.mega_menu_brands",
-      "info": "t:info.mega_menu_brands",
-      "limit": 12
     },
     {
       "type": "text",

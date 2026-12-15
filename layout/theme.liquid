@@ -16,16 +16,16 @@
   <body>
     {% sections 'header-group' %}
 
-    {%- unless request.page_type == 'cart' -%}
-      {% section 'cart-button' %}
-    {%- endunless -%}
+    {% render 'language-selector', id: 'LanguageSelectorFloating', class: 'language-selector--floating' %}
+
+    {% section 'cart-button' %}
 
     {% render 'predictive-search', id: 'SearchOverlay', overlay: true %}
 
     {{ content_for_layout }}
 
     {%- unless request.page_type == 'cart' -%}
-      {% section 'cart-drawer' %}
+      {% section 'cart' %}
     {%- endunless -%}
 
     {% sections 'footer-group' %}

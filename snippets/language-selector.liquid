@@ -1,0 +1,108 @@
+{%- doc -%}
+  Renders one round button per published language that switches the
+  storefront language. Renders nothing when the store has only one language.
+  language-selector--floating: a column stuck to the top right of the page,
+  under the header, on desktop only.
+  language-selector--row: a centred row; only the active language has a background.
+
+  @param {string} id - Unique id for the localization form
+  @param {string} [class] - Modifier classes, e.g. language-selector--floating
+
+  @example
+  {% render 'language-selector', id: 'LanguageSelectorFloating', class: 'language-selector--floating' %}
+{%- enddoc -%}
+
+{%- if localization.available_languages.size > 1 -%}
+  <div class="language-selector {{ class }}">
+    <div class="language-selector__group" role="group" aria-label="{{ 'accessibility.language' | t }}">
+      {%- form 'localization', id: id, class: 'language-selector__form' -%}
+        {%- for language in localization.available_languages -%}
+          <button
+            type="submit"
+            class="language-selector__button"
+            name="locale_code"
+            value="{{ language.iso_code }}"
+            lang="{{ language.iso_code }}"
+            {% if language.iso_code == localization.language.iso_code %}
+              aria-current="true"
+            {% endif %}
+          >
+            <span aria-hidden="true">{{ language.iso_code | upcase }}</span>
+            <span class="visually-hidden">{{ language.endonym_name }}</span>
+          </button>
+        {%- endfor -%}
+      {%- endform -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .language-selector__form {
+    display: flex;
+    gap: var(--space-2xs);
+  }
+
+  .language-selector__button {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: var(--border-width) solid var(--color-input-background);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-body-weight-medium);
+    line-height: var(--line-height-tight);
+    color: var(--color-foreground);
+    background-color: var(--color-background);
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
+
+    &:hover,
+    &[aria-current='true'] {
+      border-color: var(--color-primary);
+      color: var(--color-on-primary);
+      background-color: var(--color-primary);
+    }
+  }
+
+  .language-selector--floating {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 9;
+    display: none;
+    align-self: flex-end;
+    height: 0;
+
+    @media screen and (min-width: 990px) {
+      display: block;
+    }
+
+    & .language-selector__form {
+      flex-direction: column;
+      padding-block-start: var(--space-lg);
+      margin-inline-end: var(--space-lg);
+    }
+
+    & .language-selector__button {
+      box-shadow: var(--shadow-popover);
+    }
+  }
+
+  .language-selector--row {
+    & .language-selector__form {
+      justify-content: center;
+    }
+
+    & .language-selector__button:not([aria-current='true']) {
+      background-color: transparent;
+
+      &:hover {
+        color: var(--color-primary-text);
+      }
+    }
+  }
+{% endstylesheet %}

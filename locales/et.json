@@ -25,14 +25,11 @@
   "cart": {
     "checkout": "Vormista tellimus",
     "title": "Ostukorv",
-    "update": "Uuenda",
-    "remove": "Eemalda",
     "drawer": {
       "title": "Tooted ostukorvis",
       "free_shipping_remaining_html": "Lisage veel {{ amount }}, et saada <strong>tasuta tarne kõikjal Baltikumis.</strong>",
       "free_shipping_reached_html": "Teile kehtib <strong>tasuta tarne kõikjal Baltikumis</strong>",
       "subtotal": "Kokku",
-      "go_to_cart": "Mine ostukorvi",
       "empty": "Teie ostukorv on tühi"
     }
   },
@@ -150,7 +147,6 @@
     "ingredients": "Koostisosad"
   },
   "header": {
-    "categories": "Kategooriad",
     "brands": "Kaubamärgid",
     "view_all": "Vaata kõiki",
     "account": "Minu konto",

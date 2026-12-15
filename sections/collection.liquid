@@ -1058,6 +1058,7 @@
           main.innerHTML = freshMain.innerHTML;
           this.#syncSidebar(fresh);
           if (push) window.history.pushState({}, '', href);
+          document.dispatchEvent(new CustomEvent('collection:render', { detail: { url: href } }));
           if (focusKey) this.querySelector(`[data-focus-key="${CSS.escape(focusKey)}"]`)?.focus();
         })
         .catch((error) => {
