@@ -42,13 +42,7 @@
                 </span>
               {%- else -%}
                 <span class="header__mega-logo">
-                  {%- if child.object.image -%}
-                    {{
-                      child.object.image
-                      | image_url: width: 192
-                      | image_tag: widths: '96, 192', sizes: '96px', loading: 'lazy', alt: child.title
-                    }}
-                  {%- endif -%}
+                  {%- render 'menu-logo', collection: child.object -%}
                 </span>
               {%- endif -%}
               <span class="header__mega-text">

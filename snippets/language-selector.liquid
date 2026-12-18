@@ -1,8 +1,8 @@
 {%- doc -%}
   Renders one round button per published language that switches the
   storefront language. Renders nothing when the store has only one language.
-  language-selector--floating: a column stuck to the top right of the page,
-  under the header, on desktop only.
+  language-selector--floating: a column at the top right of the page, under
+  the header, that scrolls with the page; desktop only.
   language-selector--row: a centred row; only the active language has a background.
 
   @param {string} id - Unique id for the localization form
@@ -70,8 +70,7 @@
   }
 
   .language-selector--floating {
-    position: sticky;
-    inset-block-start: 0;
+    position: relative;
     z-index: 9;
     display: none;
     align-self: flex-end;

@@ -34,7 +34,7 @@
               | image_url: width: 1600
               | image_tag:
                 widths: '400, 600, 800, 1000, 1200, 1600',
-                sizes: '(min-width: 990px) 676px, calc(100vw - 5rem)',
+                sizes: '(min-width: 990px) 676px, (min-width: 750px) 50vw, calc(100vw - 5rem)',
                 loading: loading,
                 alt: product.title,
                 class: 'product-gallery__image'
@@ -281,11 +281,16 @@
     background: none;
     cursor: pointer;
     translate: 0 -50%;
-    transition: opacity var(--duration-fast) ease-in-out;
+    transition:
+      opacity var(--duration-fast) ease-in-out,
+      visibility 0s;
 
     &:disabled {
-      opacity: 0.3;
-      cursor: default;
+      visibility: hidden;
+      opacity: 0;
+      transition:
+        opacity var(--duration-fast) ease-in-out,
+        visibility 0s var(--duration-fast);
     }
   }
 
@@ -498,7 +503,7 @@
     }
   }
 
-  @media screen and (min-width: 990px) {
+  @media screen and (min-width: 750px) {
     .product {
       padding-block-end: var(--space-xl);
     }

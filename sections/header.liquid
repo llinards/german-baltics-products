@@ -105,6 +105,12 @@
                       {%- else -%}
                         <ul class="header__dropdown-list" role="list">
                           {%- for child in link.links -%}
+                            {%- liquid
+                              assign brand = child.object
+                              if child.type == 'page_link'
+                                assign brand = collections[child.object.handle]
+                              endif
+                            -%}
                             <li>
                               <a
                                 href="{{ child.url }}"
@@ -113,6 +119,11 @@
                                   aria-current="page"
                                 {% endif %}
                               >
+                                {%- if brand.image != blank -%}
+                                  <span class="header__dropdown-logo">
+                                    {%- render 'menu-logo', collection: brand -%}
+                                  </span>
+                                {%- endif -%}
                                 {{- child.title -}}
                               </a>
                             </li>
@@ -449,7 +460,8 @@
     }
   }
 
-  .header__mega-logo {
+  .header__mega-logo,
+  .header__dropdown-logo {
     display: flex;
     flex: none;
     align-items: center;
@@ -472,7 +484,9 @@
   }
 
   .header__dropdown-link {
-    display: block;
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
     font-family: var(--font-heading-family);
     font-size: var(--font-size-sm);
     font-weight: var(--font-heading-weight-regular);
