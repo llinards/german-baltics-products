@@ -1,0 +1,17 @@
+{%- doc -%}
+  Renders a collection's image as a logo for a menu link, fitted into its
+  wrapper. Renders nothing when the collection has no image.
+
+  @param {object} collection - The collection a menu link points to
+
+  @example
+  {% render 'menu-logo', collection: child.object %}
+{%- enddoc -%}
+
+{%- if collection.image != blank -%}
+  {{
+    collection.image
+    | image_url: width: 192
+    | image_tag: widths: '96, 192', sizes: '96px', loading: 'lazy', alt: collection.title
+  }}
+{%- endif -%}
